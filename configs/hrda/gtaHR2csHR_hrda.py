@@ -64,7 +64,7 @@ data = dict(
         target=dict(crop_pseudo_margins=[30, 240, 30, 30]),
     ),
     # Use one separate thread/worker for data loading.
-    workers_per_gpu=1)
+    workers_per_gpu=2)
 # Optimizer Hyperparameters
 optimizer_config = None
 optimizer = dict(
@@ -74,12 +74,12 @@ optimizer = dict(
             head=dict(lr_mult=10.0),
             pos_block=dict(decay_mult=0.0),
             norm=dict(decay_mult=0.0))))
-n_gpus = 1
+n_gpus = 2
 gpu_model = 'NVIDIATITANRTX'
 runner = dict(type='IterBasedRunner', max_iters=40000)
 # Logging Configuration
-checkpoint_config = dict(by_epoch=False, interval=40000, max_keep_ckpts=1)
-evaluation = dict(interval=4000, metric='mIoU')
+checkpoint_config = dict(by_epoch=False, interval=4000, max_keep_ckpts=1)
+evaluation = dict(interval=2000, metric='mIoU', save_best="mIoU")
 # Meta Information for Result Analysis
 name = 'gtaHR2csHR_hrda_s1'
 exp = 'basic'

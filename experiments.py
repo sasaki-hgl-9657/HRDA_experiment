@@ -244,7 +244,8 @@ def generate_experiment_cfgs(id):
                 f'_base_/datasets/uda_{source}_to_{target}_{crop}.py')
             cfg['_base_'].append(f'_base_/uda/{uda}.py')
         cfg['data'] = dict(
-            samples_per_gpu=batch_size,
+            # samples_per_gpu=batch_size,
+            samples_per_gpu=2,
             workers_per_gpu=workers_per_gpu,
             train={})
         # DAFormer legacy cropping that only works properly if the training
@@ -287,7 +288,9 @@ def generate_experiment_cfgs(id):
         cfg['runner'] = dict(type='IterBasedRunner', max_iters=iters)
         cfg['checkpoint_config'] = dict(
             by_epoch=False, interval=iters, max_keep_ckpts=1)
-        cfg['evaluation'] = dict(interval=iters // 10, metric='mIoU')
+        # cfg['evaluation'] = dict(interval=iters // 10, metric='mIoU')
+        cfg['evaluation'] = dict(interval=2000, metric='mIoU', save_best="mIoU")
+
 
         # Construct config name
         uda_mod = uda
@@ -356,20 +359,21 @@ def generate_experiment_cfgs(id):
     # -------------------------------------------------------------------------
     # yapf: disable
     if id == 40:
-        seeds = [0, 1, 2]
+        # seeds = [0, 1, 2]
+        seeds = [0]
         # rcs_min_crop=2.0 for HRDA instead of rcs_min_crop=0.5 for
         # DAFormer as HRDA is trained with twice the input resolution, which
         # means that the inputs have 4 times more pixels.
         #         source,      target,         crop,        rcs_min_crop
         gta2cs = ('gtaHR',     'cityscapesHR', '1024x1024', 0.5 * (2 ** 2))
-        syn2cs = ('synthiaHR', 'cityscapesHR', '1024x1024', 0.5 * (2 ** 2))
+        # syn2cs = ('synthiaHR', 'cityscapesHR', '1024x1024', 0.5 * (2 ** 2))
         dec, backbone = 'daformer_sepaspp', 'mitb5'
         # dec, backbone = 'dlv2red', 'r101v1c'
         uda, rcs_T, plcrop = 'dacs_a999_fdthings', 0.01, 'v2'
         inference = 'slide'
         for dataset, architecture, sync_crop_size in [
             (gta2cs, f'hrda1-512-0.1_{dec}', None),
-            (syn2cs, f'hrda1-512-0.1_{dec}', None),
+            # (syn2cs, f'hrda1-512-0.1_{dec}', None),
         ]:
             for seed in seeds:
                 source, target, crop, rcs_min_crop = dataset

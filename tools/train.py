@@ -69,7 +69,7 @@ def parse_args(args):
     return args
 
 
-def main(args):
+def main2(args):
     args = parse_args(args)
 
     cfg = Config.fromfile(args.config)
@@ -85,7 +85,7 @@ def main(args):
         cfg.work_dir = args.work_dir
     elif cfg.get('work_dir', None) is None:
         # use config filename as default work_dir if cfg.work_dir is None
-        cfg.work_dir = osp.join('./work_dirs',
+        cfg.work_dir = osp.join('/root/data/hrda/work_dirs',
                                 osp.splitext(osp.basename(args.config))[0])
     cfg.model.train_cfg.work_dir = cfg.work_dir
     if args.load_from is not None:
@@ -145,8 +145,51 @@ def main(args):
     model = build_train_model(
         cfg, train_cfg=cfg.get('train_cfg'), test_cfg=cfg.get('test_cfg'))
     model.init_weights()
-
     logger.info(model)
+
+    print("=== edit place: /work/tools/train.py ===")
+
+    ####### GTA #######
+    cfg.data.train.source.data_root = "/root/data/DATUM/gta"
+    cfg.data.val.data_root = "/root/data/DATUM/cityscapes"
+
+    # cfg.data.train.target.data_root = "/root/data/DATUM/cityscapes"# ターゲットを変更
+
+    cfg.data.train.target.data_root = "/root/data/daformer/experiment/ste30str7sc10"# ターゲットを変更
+    # cfg.data.train.target.data_root = "/root/data/daformer/experiment/transferOnly"
+
+    # cfg.data.train.target.type = "MyDataset"
+    cfg.data.train.target.type = "PCityscapesDataset"
+
+
+    ####### SYNTHIA #######
+
+    # cfg.data.train.source.data_root = "/root/data/DATUM/synthia"
+    # cfg.data.val.data_root = "/root/data/DATUM/cityscapes"
+
+    # # cfg.data.train.target.data_root = "/root/data/DATUM/cityscapes"# ターゲットを変更
+
+    # cfg.data.train.target.data_root = "/root/data/daformer/experiment/prompt_mix_SYNTHIA3"# ターゲットを変更
+    # # cfg.data.train.target.data_root = "/root/data/daformer/experiment/transferOnly"
+
+    # # cfg.data.train.target.type = "MyDataset"
+    # cfg.data.train.target.type = "PCityscapesDataset"
+
+    ######################################
+
+    if 'crop_pseudo_margins' in cfg.data.train.target:
+        cfg.data.train.target.pop('crop_pseudo_margins')
+    cfg.data.train.target.ann_dir = None
+    pipeline = cfg.data.train.target.pipeline
+    cfg.data.train.target.pipeline = [p for p in pipeline if p['type'] != 'LoadAnnotations']
+
+    for p in cfg.data.train.target.pipeline:
+        if p['type'] == 'Collect' and 'keys' in p:
+            p['keys'] = [k for k in p['keys'] if k != 'gt_semantic_seg']
+
+
+    print(cfg.data)
+    print("========================================")
 
     datasets = [build_dataset(cfg.data.train)]
     if len(cfg.workflow) == 2:

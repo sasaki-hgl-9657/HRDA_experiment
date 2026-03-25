@@ -79,7 +79,7 @@ class CustomDataset(Dataset):
     def __init__(self,
                  pipeline,
                  img_dir,
-                 img_suffix='.jpg',
+                 img_suffix='.png',
                  ann_dir=None,
                  seg_map_suffix='.png',
                  split=None,

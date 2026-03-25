@@ -66,6 +66,7 @@ class UDADataset(object):
         self.CLASSES = target.CLASSES
         self.PALETTE = target.PALETTE
         assert target.ignore_index == source.ignore_index
+        print(target.CLASSES, source.CLASSES)
         assert target.CLASSES == source.CLASSES
         assert target.PALETTE == source.PALETTE
 
@@ -123,6 +124,10 @@ class UDADataset(object):
     def get_rare_class_sample(self):
         c = np.random.choice(self.rcs_classes, p=self.rcs_classprob)
         f1 = np.random.choice(self.samples_with_class[c])
+        # print("~~~~~~~~~~")
+        # print("Looking for:", f1)
+        # print("Example keys:", list(self.file_to_idx.keys())[:20])
+        # print("~~~~~~~~~~")
         i1 = self.file_to_idx[f1]
         s1 = self.source[i1]
         if self.rcs_min_crop_ratio > 0:

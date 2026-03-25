@@ -1,0 +1,19 @@
+=== GT=train top-k predicted (A) ===
+         train  rate=0.5358  pixels=553030
+           bus  rate=0.2185  pixels=225560
+      building  rate=0.1638  pixels=169083
+    vegetation  rate=0.0235  pixels=24209
+         fence  rate=0.0109  pixels=11298
+          pole  rate=0.0108  pixels=11138
+          road  rate=0.0105  pixels=10792
+           car  rate=0.0088  pixels=9062
+
+=== GT=train top-k predicted (B) ===
+           bus  rate=0.4481  pixels=462510
+         train  rate=0.2993  pixels=308859
+      building  rate=0.1784  pixels=184165
+    vegetation  rate=0.0238  pixels=24604
+          road  rate=0.0128  pixels=13211
+          pole  rate=0.0122  pixels=12611
+           sky  rate=0.0080  pixels=8225
+         fence  rate=0.0067  pixels=6916

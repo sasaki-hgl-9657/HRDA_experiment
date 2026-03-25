@@ -1,0 +1,12 @@
+{
+  "gt_dir": "/root/data/DATUM/cityscapes/gtFine/val",
+  "pred_dir": "/root/data/hrda/work_dirs/local-exp40/251122_0830_gtaHR2csHR_1024x1024_dacs_a999_fdthings_rcs001-20_cpl2_hrda1-512-01_daformer_sepaspp_sl_mitb5_poly10warm_s0_75baa/preds_trainid",
+  "num_pairs": 500,
+  "ignore_label": 255,
+  "mIoU": 0.6064989748918089,
+  "focus_classes": [
+    "train",
+    "traffic sign",
+    "traffic light"
+  ]
+}

@@ -1,0 +1,84 @@
+=== GT=train top-8 predicted (A) ===
+         train  rate=0.5358  pixels=553030
+           bus  rate=0.2185  pixels=225560
+      building  rate=0.1638  pixels=169083
+    vegetation  rate=0.0235  pixels=24209
+         fence  rate=0.0109  pixels=11298
+          pole  rate=0.0108  pixels=11138
+          road  rate=0.0105  pixels=10792
+           car  rate=0.0088  pixels=9062
+
+=== GT=train top-8 predicted (B) ===
+           bus  rate=0.4481  pixels=462510
+         train  rate=0.2993  pixels=308859
+      building  rate=0.1784  pixels=184165
+    vegetation  rate=0.0238  pixels=24604
+          road  rate=0.0128  pixels=13211
+          pole  rate=0.0122  pixels=12611
+           sky  rate=0.0080  pixels=8225
+         fence  rate=0.0067  pixels=6916
+
+
+=== GT=person top-8 predicted (A) ===
+        person  rate=0.8622  pixels=10252155
+      building  rate=0.0478  pixels=568699
+         rider  rate=0.0215  pixels=256049
+           car  rate=0.0169  pixels=200891
+    vegetation  rate=0.0152  pixels=181036
+      sidewalk  rate=0.0130  pixels=154801
+          road  rate=0.0078  pixels=92937
+       bicycle  rate=0.0066  pixels=78242
+
+=== GT=person top-8 predicted (B) ===
+        person  rate=0.8182  pixels=9728285
+      building  rate=0.0898  pixels=1067361
+         rider  rate=0.0247  pixels=293988
+    vegetation  rate=0.0161  pixels=190979
+           car  rate=0.0141  pixels=167923
+          road  rate=0.0128  pixels=151789
+       bicycle  rate=0.0085  pixels=101537
+      sidewalk  rate=0.0074  pixels=88305
+
+
+=== GT=bicycle top-8 predicted (A) ===
+       bicycle  rate=0.6510  pixels=4232299
+          road  rate=0.0733  pixels=476670
+      building  rate=0.0701  pixels=455624
+           car  rate=0.0470  pixels=305383
+        person  rate=0.0318  pixels=206414
+      sidewalk  rate=0.0301  pixels=195391
+    vegetation  rate=0.0300  pixels=194928
+    motorcycle  rate=0.0241  pixels=156874
+
+=== GT=bicycle top-8 predicted (B) ===
+       bicycle  rate=0.6246  pixels=4060751
+          road  rate=0.1243  pixels=808129
+      building  rate=0.1123  pixels=729925
+           car  rate=0.0340  pixels=220992
+    vegetation  rate=0.0309  pixels=201128
+         rider  rate=0.0189  pixels=123098
+        person  rate=0.0170  pixels=110769
+      sidewalk  rate=0.0110  pixels=71652
+
+
+=== GT=motorcycle top-8 predicted (A) ===
+    motorcycle  rate=0.7395  pixels=539037
+           car  rate=0.0844  pixels=61500
+      building  rate=0.0414  pixels=30151
+         rider  rate=0.0351  pixels=25620
+       bicycle  rate=0.0348  pixels=25387
+        person  rate=0.0237  pixels=17281
+          road  rate=0.0115  pixels=8385
+      sidewalk  rate=0.0088  pixels=6410
+
+=== GT=motorcycle top-8 predicted (B) ===
+    motorcycle  rate=0.7304  pixels=532423
+       bicycle  rate=0.0751  pixels=54720
+      building  rate=0.0677  pixels=49359
+           car  rate=0.0516  pixels=37605
+         rider  rate=0.0221  pixels=16135
+          road  rate=0.0168  pixels=12228
+        person  rate=0.0131  pixels=9541
+    vegetation  rate=0.0073  pixels=5338
+
+
